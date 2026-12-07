@@ -8,3 +8,6 @@ assets/defender-1981/
 assets/skywarden/sprites/animations/preview.gif
 .dev/syslibs/
 .dev/fixshots/
+
+# local agent tooling
+.claude/
