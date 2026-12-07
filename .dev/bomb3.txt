@@ -1,0 +1,4 @@
+state {"st":"playing","ov":null,"keymapX":"no-KEYMAP-exposed","bombs":3,"alive":true}
+forced {"bombs":4,"pressedB":false}
+keydown {"bombs":4}
+errs []

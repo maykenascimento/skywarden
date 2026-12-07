@@ -1,0 +1,338 @@
+{
+  "archiveIndex": "https://seanriddle.com/defendersprites.txt",
+  "sprites": {
+    "player-ship": {
+      "file": "player-ship.png",
+      "type": "actors",
+      "animation": "flight-bank",
+      "frameSize": {
+        "width": 72,
+        "height": 40
+      },
+      "framesPerRow": 8,
+      "framesPerSecond": 16,
+      "loop": true,
+      "rows": [
+        "right",
+        "left"
+      ],
+      "origin": {
+        "x": 36.0,
+        "y": 20.0
+      },
+      "archiveEntries": [
+        "ship1–4"
+      ]
+    },
+    "humanoid": {
+      "file": "humanoid.png",
+      "type": "actors",
+      "animation": "walk",
+      "frameSize": {
+        "width": 32,
+        "height": 48
+      },
+      "framesPerRow": 8,
+      "framesPerSecond": 14,
+      "loop": true,
+      "rows": [
+        "right",
+        "left"
+      ],
+      "origin": {
+        "x": 16.0,
+        "y": 44
+      },
+      "archiveEntries": [
+        "humanoid1"
+      ]
+    },
+    "lander": {
+      "file": "lander.png",
+      "type": "actors",
+      "animation": "hover-reach",
+      "frameSize": {
+        "width": 48,
+        "height": 48
+      },
+      "framesPerRow": 8,
+      "framesPerSecond": 12,
+      "loop": true,
+      "rows": [
+        "default"
+      ],
+      "origin": {
+        "x": 24.0,
+        "y": 24.0
+      },
+      "archiveEntries": [
+        "lander1–6"
+      ]
+    },
+    "mutant": {
+      "file": "mutant.png",
+      "type": "actors",
+      "animation": "swim",
+      "frameSize": {
+        "width": 48,
+        "height": 48
+      },
+      "framesPerRow": 8,
+      "framesPerSecond": 14,
+      "loop": true,
+      "rows": [
+        "default"
+      ],
+      "origin": {
+        "x": 24.0,
+        "y": 24.0
+      },
+      "archiveEntries": [
+        "mutant1–2"
+      ]
+    },
+    "bomber": {
+      "file": "bomber.png",
+      "type": "actors",
+      "animation": "drum-spin",
+      "frameSize": {
+        "width": 56,
+        "height": 48
+      },
+      "framesPerRow": 8,
+      "framesPerSecond": 12,
+      "loop": true,
+      "rows": [
+        "right",
+        "left"
+      ],
+      "origin": {
+        "x": 28.0,
+        "y": 24.0
+      },
+      "archiveEntries": [
+        "bomber1–8"
+      ]
+    },
+    "pod": {
+      "file": "pod.png",
+      "type": "actors",
+      "animation": "pulse",
+      "frameSize": {
+        "width": 48,
+        "height": 48
+      },
+      "framesPerRow": 8,
+      "framesPerSecond": 12,
+      "loop": true,
+      "rows": [
+        "default"
+      ],
+      "origin": {
+        "x": 24.0,
+        "y": 24.0
+      },
+      "archiveEntries": [
+        "pod1–2"
+      ]
+    },
+    "swarmer": {
+      "file": "swarmer.png",
+      "type": "actors",
+      "animation": "flutter",
+      "frameSize": {
+        "width": 36,
+        "height": 32
+      },
+      "framesPerRow": 8,
+      "framesPerSecond": 16,
+      "loop": true,
+      "rows": [
+        "right",
+        "left"
+      ],
+      "origin": {
+        "x": 18.0,
+        "y": 16.0
+      },
+      "archiveEntries": [
+        "swarmer1–2"
+      ]
+    },
+    "baiter": {
+      "file": "baiter.png",
+      "type": "actors",
+      "animation": "dash-charge",
+      "frameSize": {
+        "width": 56,
+        "height": 32
+      },
+      "framesPerRow": 8,
+      "framesPerSecond": 16,
+      "loop": true,
+      "rows": [
+        "right",
+        "left"
+      ],
+      "origin": {
+        "x": 28.0,
+        "y": 16.0
+      },
+      "archiveEntries": [
+        "baiter1–6"
+      ]
+    },
+    "life-icon": {
+      "file": "life-icon.png",
+      "type": "hud",
+      "animation": "life-glint",
+      "frameSize": {
+        "width": 28,
+        "height": 20
+      },
+      "framesPerRow": 8,
+      "framesPerSecond": 12,
+      "loop": true,
+      "rows": [
+        "default"
+      ],
+      "origin": {
+        "x": 14.0,
+        "y": 10.0
+      },
+      "archiveEntries": [
+        "littleship"
+      ]
+    },
+    "smart-bomb": {
+      "file": "smart-bomb.png",
+      "type": "hud",
+      "animation": "charge",
+      "frameSize": {
+        "width": 28,
+        "height": 28
+      },
+      "framesPerRow": 8,
+      "framesPerSecond": 12,
+      "loop": true,
+      "rows": [
+        "default"
+      ],
+      "origin": {
+        "x": 14.0,
+        "y": 14.0
+      },
+      "archiveEntries": [
+        "smartbomb"
+      ]
+    },
+    "mine": {
+      "file": "mine.png",
+      "type": "effects",
+      "animation": "arming",
+      "frameSize": {
+        "width": 28,
+        "height": 28
+      },
+      "framesPerRow": 8,
+      "framesPerSecond": 14,
+      "loop": true,
+      "rows": [
+        "default"
+      ],
+      "origin": {
+        "x": 14.0,
+        "y": 14.0
+      },
+      "archiveEntries": [
+        "bomb1–4"
+      ]
+    },
+    "violet-orb": {
+      "file": "violet-orb.png",
+      "type": "effects",
+      "animation": "orbit",
+      "frameSize": {
+        "width": 32,
+        "height": 32
+      },
+      "framesPerRow": 8,
+      "framesPerSecond": 16,
+      "loop": true,
+      "rows": [
+        "default"
+      ],
+      "origin": {
+        "x": 16.0,
+        "y": 16.0
+      },
+      "archiveEntries": [
+        "purple circle?"
+      ]
+    },
+    "pod-burst": {
+      "file": "pod-burst.png",
+      "type": "effects",
+      "animation": "rupture",
+      "frameSize": {
+        "width": 48,
+        "height": 48
+      },
+      "framesPerRow": 8,
+      "framesPerSecond": 22,
+      "loop": false,
+      "rows": [
+        "default"
+      ],
+      "origin": {
+        "x": 24.0,
+        "y": 24.0
+      },
+      "archiveEntries": [
+        "podexpl"
+      ]
+    },
+    "swarm-burst": {
+      "file": "swarm-burst.png",
+      "type": "effects",
+      "animation": "impact",
+      "frameSize": {
+        "width": 40,
+        "height": 40
+      },
+      "framesPerRow": 8,
+      "framesPerSecond": 24,
+      "loop": false,
+      "rows": [
+        "default"
+      ],
+      "origin": {
+        "x": 20.0,
+        "y": 20.0
+      },
+      "archiveEntries": [
+        "swarmexpl"
+      ]
+    }
+  },
+  "generation": {
+    "tool": "Built-in image generation",
+    "sharedPrompt": "Create a game-ready 2D pixel-art animation source sheet for SKYWARDEN, a modern side-scrolling arcade shooter. Draw eight consecutive frames of the same original design in an exactly regular 4-column by 2-row grid, read left to right across the first row, then the second. Use a wide 2:1 landscape canvas with eight square cells, one pose centered per cell, identical scale, a stable registration point, and at least 15 percent of each cell clear on every side. The entire sheet and all gaps must have true transparent alpha. Use a consistent coarse square-pixel grid, hard stair-step edges, tightly grouped flat colors, and midnight-navy shadows. Make each pose legible at 48 gameplay pixels. Keep permanent details and lighting consistent from frame to frame. Fill all eight cells. No labels, grid lines, captions, text, watermarks, backgrounds, cast shadows, or objects outside the cells. ",
+    "perSpritePrompt": {
+      "player-ship": "Animate the attached original SKYWARDEN player ship as the sole design reference. Exact continuity of its modern pale titanium forked nose, twin blue engine ports, raised teal cockpit, and amber hazard stripes. Eight right-facing side-profile frames of a gentle bank and recover loop: neutral, rise, rising bank, bank peak, easing back, settle, subtle counter-bank, return. Keep the center and scale fixed. Vary the fin angle a little and pulse the cyan engine ports. Include no exhaust trails.",
+      "humanoid": "Small human colonist astronaut in a cream pressure suit with slate joints, teal bubble visor, and compact orange backpack. Strict orthographic side view facing right. Clearly depict a complete eight-frame rightward walk cycle in the order contact, down, passing, up, opposite contact, down, passing, up. Alternate arms and legs visibly, keep both boots, plant the contact boot on the same invisible ground line, and keep the helmet and backpack design identical. No ground or shadow.",
+      "lander": "Harvester alien retrieval drone. Frontal, floating six-sided bone-white chassis with one vermilion visor, two segmented copper grappling arms hanging from its sides and a central red tractor emitter underneath. Readable silhouette: wide shoulders taper to a pendant central emitter. Hover and reach animation with head and body centered throughout. Poses 1–8: claws tucked, unfolding, reaching, fully reaching with pinching fingers, holding, releasing, retracting, almost tucked.",
+      "mutant": "Husk alien. A compact, asymmetrical floating bioluminescent space organism with a navy carapace, broad magenta hood, pale pink ribbed belly, an off-center lime eye, and three ragged tendrils. Show a near frontal view. Its body breathes and tendrils undulate in an eight-frame loop. Head center and main silhouette stay consistent. The tendrils curl left, loosen, sweep under, curl right, peak right, loosen, sweep under, curl halfway left.",
+      "bomber": "Minelayer heavy gunship. Orthographic side view facing right, broad bulky stepped navy and warm orange armored hull, cream panel edges, low forward amber slit, and a distinct cylindrical drop drum suspended under the hull. The body stays nearly frozen through eight frames as the lower mechanical drum spins steadily and alternating orange slit segments chase along the drum. Keep the top and the main silhouette fixed. No separated ordnance.",
+      "pod": "Broodsac alien hatchery. Vertical organic teardrop casing with split dark-plum armor petals, mauve translucent membrane, and a mint-green embryo glow. Front-facing, suspended upright; recognizable hard-shell outline in all frames. Opening and sealing loop: armor closed, hairline split, slight flex, broad split, brightest pulse fully open, closing, nearly closed, settled. No creatures leave the casing.",
+      "swarmer": "Tiny darting alien insect drone seen from the side facing right. Its core is a compact vivid coral diamond body with a tiny ivory eye and two translucent warm red membranous swept fins. An eight-step flight loop shows its fins flaring, flexing down, folding in, sweeping back, opening, lifting, flaring above, and returning toward the first pose. The coral core stays fixed. No full-size ship shape.",
+      "baiter": "Hunter interceptor. Strict side profile facing right, a long dark titanium needle fuselage with swept asymmetric rear stabilizers, narrow icy blue panel edges, and a vivid hot-pink engine core. It looks predatory and has a substantially different outline from the forked player ship. Show a short dash charge loop with articulated rear fins sweeping back and gradually returning as its integrated pink engine ports brighten, peak, and dim. Keep the nose position and base hull fixed. No trails or exhaust outside the hull.",
+      "life-icon": "Design a small HUD life icon matching the attached original SKYWARDEN ship, a simplified right-facing silhouette with short forked nose, titanium shell, teal cockpit, one amber notch and one cyan tail accent. Bold design legible at about 20 by 12 actual gameplay pixels. Same silhouette in all eight frames, with a bright cyan highlight sweeping from the rear across the canopy toward the nose, then returning to its base brightness. No glow outside the ship.",
+      "smart-bomb": "A small HUD smart-bomb charge icon, a cobalt hexagonal capsule with three ivory clamp plates and a cool blue central reactor. The capsule stays the same size and orientation, a white-blue charge segment travels clockwise across eight frames while the central gem warms from blue to near white and back. Bold clean low-resolution pixel clusters readable at 20 pixels. No typography or digits.",
+      "mine": "A small enemy proximity mine seen straight on, dark gunmetal three-prong claw casing shaped like an inverted triangular hook, with a tiny acid-lime warning lamp. Eight stages of one continuous arming loop: lamp dark, dim, brighter, strobing peak, dim, dark, small secondary pulse, dim. Prongs flex a tiny amount. Keep its silhouette and central casing sharp and stable. No letters, numbers, or embedded symbols.",
+      "violet-orb": "A small original violet ion orb pickup effect. Luminous pale violet core suspended inside an angular deep-indigo ring with three tapered lavender arcs orbiting in the same image plane. Show eight successive positions at 45-degree steps of the three arcs rotating around an anchored center, with the center growing a little brighter in the middle and then dimming. Keep visible transparent gaps separating arcs. Stay small and bold, with a mostly transparent sprite. No other effects.",
+      "pod-burst": "Eight sequential frames of a single original violet alien pod rupture, one-shot expanding and dissipating at a fixed epicenter. Frame 1 a tiny white-violet point. 2 a compact magenta flash. 3 four broken amethyst shell shards eject. 4 sharp lavender cracks and several bigger square fragments. 5 shards separate and a thin discontinuous ring expands. 6 smoky dark violet fragments and sparse hot spark tips. 7 only scattered dim violet embers. 8 only two tiny fading embers. Growing then dispersing, geometric low-res particles, no ball of realistic fire or opaque fog.",
+      "swarm-burst": "Eight sequential frames of a single original tiny swarmer impact burst, one shot from a fixed center. Frame 1 an ivory seed of light. 2 crisp lemon star. 3 sharp apricot spokes radiate. 4 an open diamond of amber splinters with a few bright tips. 5 thin coral sparks scatter outward. 6 fewer orange-red square particles. 7 a faint pair of traveling orange sparks. 8 one final dim ember. A quick hot-yellow to coral impact, clean crunchy pixel edges and empty transparent space between particles, no object or background."
+    }
+  }
+}

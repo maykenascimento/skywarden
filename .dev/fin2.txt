@@ -1,0 +1,4 @@
+boss0 {"hp":140,"max":140,"ph":1}
+boss1 {"alive":false,"sc":4200}
+bomb {"before":8,"after":8,"bombs":5,"kills":0}
+errs []

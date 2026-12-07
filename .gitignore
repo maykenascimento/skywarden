@@ -1,0 +1,10 @@
+.DS_Store
+.dev/libs/
+.dev/fonts/
+.dev/shots/
+.dev/node_modules
+*.log
+assets/defender-1981/
+assets/skywarden/sprites/animations/preview.gif
+.dev/syslibs/
+.dev/fixshots/
