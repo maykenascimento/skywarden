@@ -1472,3 +1472,70 @@ frame — so hide the ship with `layers.set(9)` if you need a ship-free referenc
   can alias away. It costs 4 extra draw calls.
 - Luminance above is measured in the pre-PostFX render target. The composited frame runs through
   bloom + vignette, so absolute on-screen values are lower; the before/after delta is what matters.
+
+## R30 | Finite waves, flight controls and mobile layout
+
+### Review
+
+An idle Arcade Pilot baseline reached six active enemies at 3.00 s and peaked at nine in 30 s. The first shot was at 3.93 s and the first grab at 8.80 s in that sample. Opening groups, mixed spawns and minimum-population refills overlapped. A separate hunter timer could run through a break. The clear test tracked landers and could miss other threats or wait indefinitely on floating orbital survivors.
+
+At 740x360 the old 46 px bottom allowance left action buttons over the ground. The opening banner crossed the radar. Portrait required rotation. Difficulty selection could start a run before the player reached Launch, and the pause menu made it hard to return from settings.
+
+### Wave rules in TUNING
+
+One director owns the roster. All living enemies share the cap, including pod offspring, mutations, bosses and escorts. The first warning starts at 0.65 s. Pilot gets a 1.05 s amber countdown at the arrival point, a directional marker off screen and a radar marker. A full sky holds the next slot. If the ship moves too close or a pod fills the last spot, the director warns again before spending the slot.
+
+| Wave | Scheduled order | Slots | Pilot cap | Normal interval (s) | Slots following a short interval |
+| --- | --- | ---: | ---: | ---: | --- |
+| 1 | LLLL | 4 | 2 | 3.60 | none |
+| 2 | LBLLBL | 6 | 3 | 2.90 | 4 |
+| 3 | LSBLSSLB | 8 | 4 | 2.35 | 3, 6 |
+| 4 | SLBLSPLSBL | 10 | 5 | 1.95 | 2, 5, 9 |
+| 5 | LTBSPLSSBLPL | 12 | 6 | 1.75 | 3, 5, 8, 11 |
+| 6 | LBMTSLPSBLMSPL | 14 | 7 | 1.60 | 2, 5, 7, 10, 12 |
+
+L = lander, B = bomber, S = swarm, P = pod, T = turret, M = mutant. Slots count from 1. Short intervals are 1.15 s on Pilot. Cadet subtracts one from the cap and multiplies intervals by 1.35. Ace adds one and multiplies by 0.72. Caps stay within 1 to 9. From wave 7, append one slot per wave cycling SLBM up to ten extra slots, subtract 0.06 s per wave down to 1.25 s before scaling, and raise the cap every second wave. From wave 5 a delayed hunter can replace one remaining slot. Enhanced adds a boss every fifth wave with up to eight escorts.
+
+The break waits for the full roster, enemies and pending rescues. Floating survivors in orbit can remain. Clears remove hostile fire and mines, award the bonus and show a 3 s countdown. B13 hunt times, concurrent abduction limits, wave gate (8 s, falling by 1.2 s to 3 s before difficulty scaling) and planet-wide 17 to 26 s opening spacing remain. A waiting lander must still respect that spacing. B11 enemy firing cadence and difficulty scaling remain. Wave 1 replaces the 3.5 s fire gate with 8 s on Cadet, 6 s on Pilot and 4.5 s on Ace. Later waves keep 3.5 s.
+
+### Flight and presentation
+
+- Faster thrust, reversals and vertical response, reduced recoil, 105 ms pulse interval and 100 ms tap buffer. Touch movement and fire work together. Cancellation releases both.
+- The upper HUD groups the wave, remaining contacts, score, radar and resources. The lower strip holds status and controls. Both cameras fit the playable height between them. Portrait has a two-row HUD and independent thumb areas.
+- The title uses a pixel sunset and ship. Mode selection leads to difficulty and an explicit Launch. Keyboard focus, reduced motion and persistent menu actions support small screens.
+- Both skins show hits, protection, arrivals and transitions. Modern laser bloom was reduced. Classic terrain, wrapped shots and orbital rocks now follow the same world positions as Modern. Gameplay randomness is separate from effects. Fixed spawnling steering, launch height after biome changes and delayed game-over panels surviving a restart.
+
+### Verification
+
+Run the local server with `python3 -m http.server 8099 --bind 127.0.0.1` and run `node .dev/r30-waves.js` with Playwright available. CHROME can point to a cached Chromium shell. The check uses muted Chromium with SwiftShader, stubs audio before starting, and steps the simulation at 60 Hz. Measured flights use seed 73 at 1280x720. Durations exclude the break. The Arcade pilot engages immediately. The Enhanced pilot waits until the cap or 10 s to test pressure. Both steer, fire and can spend bombs. These are sample runs, not guaranteed times.
+
+| Difficulty and mode | Wave | Actual enemies | Peak / cap | Clear (s) | Break (s) | Spare ships |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| Pilot Arcade | 1 | 4 L | 1 / 2 | 13.35 | 3.00 | 3 |
+| Pilot Arcade | 2 | 4 L + 2 B | 1 / 3 | 14.85 | 3.00 | 2 |
+| Pilot Arcade | 3 | 3 L + 2 B + 3 S | 1 / 4 | 16.85 | 3.00 | 2 |
+| Pilot Arcade | 4 | 4 L + 2 B + 3 S + 1 P + 4 spawnlings | 4 / 5 | 17.80 | 3.00 | 1 |
+| Pilot Enhanced | 1 | 4 L | 2 / 2 | 13.00 | 3.00 | 3 |
+| Pilot Enhanced | 2 | 4 L + 2 B | 3 / 3 | 16.52 | 3.00 | 2 |
+| Pilot Enhanced | 3 | 3 L + 2 B + 3 S | 4 / 4 | 16.13 | 3.00 | 1 |
+| Pilot Enhanced | 4 | 4 L + 2 B + 3 S + 1 P + 5 spawnlings | 5 / 5 | 17.47 | 3.00 | 0 |
+| Cadet Arcade | 1 | 4 L | 1 / 1 | 17.13 | 3.00 | 5 |
+
+Every measured break lasted 180 ticks without enemies, hostile shots, mines or warnings. The quicker Arcade flight prevented most early overlap. Waiting let each successive Pilot wave add one more simultaneous threat. A separate idle check kept enemies alive long enough to measure the opening.
+
+| Idle Arcade wave 1 | Peak | First shot (s) | First colonist targeted (s) | First grab (s) |
+| --- | ---: | ---: | ---: | ---: |
+| Pilot | 2 | 6.07 | 8.02 | 10.83 |
+| Cadet | 1 | 9.25 | 10.80 | 14.48 |
+
+Screenshots are in `.dev/shots/r30/`. The table gives vertical pixel positions from the top of each viewport, projecting world heights 900 through 30. Both skins kept the ship lane and ground inside the open area.
+
+| Viewport | HUD bottom | Controls start | Classic band | Modern band | Screenshot review |
+| --- | ---: | ---: | --- | --- | --- |
+| 1280x720 | 82 | 672 | 115-638 | 116-638 | Radar above the ship, amber arrival ring in the field, clear bonus and countdown below |
+| 740x360 | 60 | 282 | 83-261 | 82-260 | Stick and action row below the colonists, wave visible beside radar |
+| 375x812 | 130 | 640 | 161-608 | 161-609 | Stacked status and radar, large stick and fire targets, title fits |
+
+Zero console or page errors. Both phones passed simultaneous move and fire, touch cancellation and menu navigation. Keyboard navigation passed on desktop. Full horizontal speed took 18 ticks (0.30 s), reversing heading took 9 (0.15 s), and an 80 ms early tap yielded one shot. Classic to Modern to Classic preserved live state at all three sizes. Matched inputs gave identical tracked simulation state for 720 consecutive frames across renderers. Separate forced checks covered the Ace Enhanced wave 5 cap (7), orbital clear, return to the surface on wave 2 and a restart without a stale overlay.
+
+Coverage stops short of physical iPhone Safari, hardware gamepads, audio and full late-wave playthroughs. The boss and orbital checks exercise specific branches only.
