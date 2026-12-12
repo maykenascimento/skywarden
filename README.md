@@ -42,7 +42,8 @@ To play on a phone on the same network, serve with `--bind 0.0.0.0` and open `ht
 | Mute | M |
 | Fullscreen | F |
 
-On touch screens, on-screen controls appear automatically.
+On touch screens, on-screen controls appear automatically. Use **Settings > Fullscreen** to enter or exit
+fullscreen, including from the pause menu. Fullscreen depends on browser support and may be unavailable on iPhone.
 
 ## Project layout
 

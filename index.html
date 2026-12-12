@@ -179,6 +179,7 @@ h2.ph{font-size:15px; letter-spacing:.34em; color:var(--neon); margin-bottom:18p
 .seg button:last-child{border-right:0;}
 .seg button.on{background:linear-gradient(180deg,#7cf7ff,#28b8e0); color:#04121a;}
 .seg button:hover{color:#fff;} .seg button.on:hover{color:#04121a;}
+.seg button:disabled{cursor:not-allowed; opacity:.5;}
 .seg.warn button.on{background:linear-gradient(180deg,#ff6f95,#e0214f); color:#1a0209;}
 .seg button.sel{color:#fff; background:rgba(124,247,255,.16); box-shadow:inset 0 0 0 1px rgba(124,247,255,.55);}
 .seg.warn button.sel{background:rgba(255,111,149,.16); box-shadow:inset 0 0 0 1px rgba(255,111,149,.6);}
@@ -451,6 +452,7 @@ body.pixmode .alert.warn{border-color:rgba(255,196,71,.7); background:rgba(40,28
 
   <div class="ov" id="ovSettings"><div class="panel">
     <h2 class="ph">SETTINGS</h2>
+    <div class="setRow wrap"><div class="k">FULLSCREEN<em id="fullscreenStatus" aria-live="polite"></em></div><div class="seg"><button id="fullscreenToggle" type="button" aria-pressed="false">ENTER FULLSCREEN</button></div></div>
     <div class="setRow"><div class="k">GRAPHICS QUALITY<em>PARTICLES · BLOOM · TERRAIN DETAIL</em></div>
       <div class="seg" id="qSeg"><button data-q="low">LOW</button><button data-q="medium">MED</button><button data-q="high" class="on">HIGH</button><button data-q="ultra">ULTRA</button></div></div>
     <div class="setRow wrap"><div class="k">VISUALS<em>PIXEL-ART OR 3D</em></div><div class="seg" id="visSeg"><button data-v="sprites" class="on">CLASSIC</button><button data-v="mesh">MODERN</button></div></div>
@@ -962,6 +964,36 @@ const KEYMAP = {
   KeyQ:'weapon', Escape:'pause', KeyF:'fullscreen', KeyM:'mute', Enter:'confirm',
   NumpadEnter:'confirm', Backspace:'back'
 };
+const Fullscreen = {
+  active(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); },
+  supported(){
+    return !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen) &&
+      (document.fullscreenEnabled ?? document.webkitFullscreenEnabled)!==false;
+  },
+  sync(message=''){
+    const button=document.getElementById('fullscreenToggle');
+    const supported=this.supported(), active=this.active();
+    button.disabled=!supported;
+    button.textContent=active?'EXIT FULLSCREEN':'ENTER FULLSCREEN';
+    button.setAttribute('aria-pressed',String(active));
+    document.getElementById('fullscreenStatus').textContent=message || (supported?'':'NOT AVAILABLE IN THIS BROWSER');
+  },
+  async toggle(){
+    if(!this.supported()){ this.sync(); return; }
+    try{
+      if(this.active()){
+        const exit=document.exitFullscreen || document.webkitExitFullscreen;
+        await exit.call(document);
+      }else{
+        const enter=document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+        await enter.call(document.documentElement);
+      }
+    }catch(error){
+      console.error('Fullscreen request failed:',error);
+      this.sync('FULLSCREEN REQUEST FAILED');
+    }
+  }
+};
 addEventListener('keydown', e=>{
   if(e.target.id==='nameInput' && !['Enter','Escape'].includes(e.code)) return;
   if(e.target.type==='range' && ['ArrowLeft','ArrowRight'].includes(e.code)) return;
@@ -970,6 +1002,7 @@ addEventListener('keydown', e=>{
   if(c){
     if(!e.repeat){ Input.pressed[c]=true; }
     Input.keys[c]=true;
+    if(c==='fullscreen' && !e.repeat) Fullscreen.toggle();
     if(c!=='fullscreen'&&c!=='mute') e.preventDefault();
     UI.keyLight(e.code,true);
     Audio.unlock();
@@ -5942,6 +5975,10 @@ const UI = {
   },
   init(){
     for(const id of ['ovTitle','ovMode','ovControls','ovSettings','ovScores','ovPause','ovOver']) this.ov[id]=$(id);
+    $('fullscreenToggle').addEventListener('click',()=>Fullscreen.toggle());
+    document.addEventListener('fullscreenchange',()=>Fullscreen.sync());
+    document.addEventListener('webkitfullscreenchange',()=>Fullscreen.sync());
+    Fullscreen.sync();
     for(const el of document.querySelectorAll('.setRow input')) el.setAttribute('aria-label',el.closest('.setRow').querySelector('.k').firstChild.textContent);
     for(const el of document.querySelectorAll('.ov button,.ov input,.ov [data-act]')){
       if(el.tagName==='DIV'){ el.tabIndex=0; el.setAttribute('role','button'); }
@@ -6000,7 +6037,7 @@ const UI = {
     $('launchHint').textContent=(d.lives+1)+' ships · '+d.bombs+' bombs · '+
       ({easy:'Slow arrivals',normal:'Standard pace',hard:'Fast arrivals'})[G.diff];
   },
-  navList(ov){ return [...ov.querySelectorAll('[data-act],button,input[type=range]')]; },
+  navList(ov){ return [...ov.querySelectorAll('[data-act],button,input[type=range]')].filter(el=>!el.disabled); },
   show(id){
     for(const k in this.ov) this.ov[k].classList.toggle('on', k===id);
     if(!id) return;
@@ -6342,10 +6379,6 @@ function updateCamera(dt){
 
 /* ---------------- frame actions ---------------- */
 function handlePresses(){
-  if(Input.hit('fullscreen')){
-    if(!document.fullscreenElement){ (document.documentElement.requestFullscreen||function(){}).call(document.documentElement); }
-    else document.exitFullscreen();
-  }
   if(Input.hit('mute')){ Audio.toggleMute(); }
   const menuOpen=!!document.querySelector('.ov.on');
   if(menuOpen){
