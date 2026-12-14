@@ -12,9 +12,9 @@ complete game.
 | Classic (pixel art) | Modern (3D) |
 | --- | --- |
 | ![Classic style on desktop](screenshots/desktop-classic.png) | ![Modern style on desktop](screenshots/desktop-modern.png) |
-| ![Classic style on a phone, with touch controls](screenshots/phone-classic.png) | ![Modern style on a phone, with touch controls](screenshots/phone-modern.png) |
+| <img src="screenshots/phone-classic.png" width="260" alt="Classic style on a phone in portrait, with touch controls"> | <img src="screenshots/phone-modern.png" width="260" alt="Modern style on a phone in portrait, with touch controls"> |
 
-Top row: desktop (1280x720). Bottom row: phone in landscape, with touch controls.
+Top row: desktop (1280x720). Bottom row: phone in portrait, with touch controls.
 
 ## How it was made
 
