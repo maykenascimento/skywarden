@@ -4,6 +4,17 @@ A side-scrolling planet-defense arcade shooter that runs in the browser. Fly ove
 shoot down alien landers before they abduct the colonists, and survive mutants, bombers, swarms and a boss.
 Runs on desktop and on phones (touch controls).
 
+## Inspiration
+
+SKYWARDEN is an original game inspired by the side-scrolling planet-defense arcade games of the early 1980s,
+especially Defender (1981). It borrows the genre's style: a wrapping planet, a long-range radar, colonists
+to protect, smart bombs and hyperspace. Its code, pixel art, 3D models and sound effects were all made from
+scratch for this project.
+
+SKYWARDEN is an independent project. It is not affiliated with, endorsed by, or sponsored by the creators,
+publishers or rights holders of Defender. Defender is a trademark of its respective owner and is mentioned
+here only to describe the game's inspiration.
+
 ## Features
 
 - Two visual styles, same gameplay:
@@ -51,3 +62,24 @@ fullscreen, including from the pause menu. Fullscreen depends on browser support
 - `assets/skywarden/sprites/`: generated sprite sheets and their `manifest.json`.
 - `DEVELOPMENT_STATE.md`: development log and design notes.
 - `.dev/`: briefs and headless check scripts used during development.
+
+## Third-party software
+
+The game loads [Three.js](https://threejs.org/) 0.160 (MIT License, Copyright (c) three.js
+authors) from a CDN at runtime. Three.js is not included in this repository.
+
+## License
+
+SKYWARDEN is source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+
+- You may use, copy, modify and share it for noncommercial purposes, such as personal play, study,
+  hobby projects, research, teaching, and use by charities and other noncommercial organizations. Read the
+  [license](LICENSE) for the exact terms.
+- Commercial use generally requires separate written permission from the copyright holder. This includes
+  selling the game or a modified version, putting it behind a paywall or ads, or using it in a paid product
+  or service. To ask, open an issue titled "Commercial license request".
+
+## Contributing
+
+Contributions are welcome through forks and pull requests. By opening a pull request you agree to the
+contribution terms in [CONTRIBUTING.md](CONTRIBUTING.md).
