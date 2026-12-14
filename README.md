@@ -4,6 +4,17 @@ A side-scrolling planet-defense arcade shooter that runs in the browser. Fly ove
 shoot down alien landers before they abduct the colonists, and survive mutants, bombers, swarms and a boss.
 Runs on desktop and on phones (touch controls).
 
+The game was written by Qwen 4 35B, a local LLM, as an experiment in how far a local model can take a
+complete game.
+
+## How it was made
+
+SKYWARDEN started as an experiment: how far can a local LLM get in building a complete, playable game, and
+how good is the result? All of the game was built with Qwen 4 35B running locally.
+
+Later, Claude and GitHub Copilot took a supervising role. They reviewed and tested the game, found bugs and
+rough edges, and wrote follow-up instructions so the Qwen model could finish and polish the game.
+
 ## Inspiration
 
 SKYWARDEN is an original game inspired by the side-scrolling planet-defense arcade games of the early 1980s,
