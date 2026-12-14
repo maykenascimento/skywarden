@@ -15,6 +15,8 @@ how good is the result? All of the game was built with Qwen 4 35B running locall
 Later, Claude and GitHub Copilot took a supervising role. They reviewed and tested the game, found bugs and
 rough edges, and wrote follow-up instructions so the Qwen model could finish and polish the game.
 
+The image assets, such as the sprites, were generated with ChatGPT image generation from original prompts.
+
 ## Inspiration
 
 SKYWARDEN is an original game inspired by the side-scrolling planet-defense arcade games of the early 1980s,
