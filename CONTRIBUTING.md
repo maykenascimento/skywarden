@@ -21,8 +21,8 @@ separate commercial licenses. So that contributions can be included in both, by 
 (a pull request, patch, issue attachment or similar) you agree to these terms:
 
 1. **You keep your copyright.** You retain ownership of your contribution.
-2. **License to the maintainer.** You grant the maintainer of this repository (GitHub user
-   `maykenascimento`) and their successors a perpetual, worldwide, non-exclusive, royalty-free, irrevocable
+2. **License to the maintainer.** You grant the maintainer of this repository (Mayke
+   Nascimento) and their successors a perpetual, worldwide, non-exclusive, royalty-free, irrevocable
    license to use, reproduce, modify, publicly display and perform, distribute and sublicense your
    contribution, and to license it to others under any terms, including the PolyForm Noncommercial License
    and commercial licenses.
